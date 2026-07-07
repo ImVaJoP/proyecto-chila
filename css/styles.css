@@ -1,0 +1,749 @@
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 75px;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Evita que las cajas se deformen al ponerles padding */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #FAF6F0;
+    color: #333333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: rgba(250, 247, 242, 0.95);
+    backdrop-filter: blur(5px);
+    border-bottom: 2px solid #E6D5B8;
+    position: sticky; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Asegura que el menú siempre quede por encima de todo */
+    box-shadow: 0 2px 20px rgba(74, 62, 61, 0.60);
+}
+
+.contenedor-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* Separa el logo a la izquierda y menú a la derecha */
+    align-items: center;
+    padding: 5px 20px;
+    height: 70px;
+
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 125px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+    margin-top: 10px;
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 30px;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    font-family: "Montserrat Alternates", sans-serif;
+    text-decoration: none; /* Quita la línea azul subrayada del enlace */
+    color: #4A3E3D;
+    font-weight: 700;
+    font-size: 0.99rem;
+    transition: color 0.3s ease; /* Hace que el cambio de color sea suave */
+    position: relative;
+}
+
+nav ul li a:hover {
+    color: #DE6B48;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #DE6B48;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%; /* La línea se expande de izquierda a derecha */
+}
+
+/* =========================================================================
+   3. SECCIÓN SECCIÓN INTRODUCTORIA (HERO)
+   ========================================================================= */
+   #hero {
+    background-image: linear-gradient(rgba(23, 38, 30, 0.70), rgba(13, 23, 18, 0.85)), url('../imagenes/hero.png');
+    padding: 80px 20px;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+   }
+
+   .contenido-hero h2 {
+    font-family: "Cinzel Decorative", serif;
+    font-weight: 700;
+    font-style: normal;
+    color: #FAF7F2;
+    font-size: 36px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-shadow:  0 2px 10px rgba(0, 0, 0, 0.3);
+   }
+
+   .contenido-hero p {
+    font-family: "Montserrat Alternates", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    color: #cbd7cc;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: 0 auto 35px auto;
+   }
+
+   /* SECCION DE BOTON DE CATALOGO */
+    .btn-conocer {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #BCE3C5;
+    font-family: "Montserrat Alternates", sans-serif;
+    color: #132219;
+    padding: 14px 36px;
+    border-radius: 50px; /* Bordes redondeados y amigables */
+    font-weight: bold;
+    transition: transform 0.4s ease, background-color 0.4s ease;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    box-shadow: 0 10px 5px rgba(0, 0, 0, 0.5);
+   }
+
+   /* Efecto cuando pasan el mouse o hacen clic en el botón */
+   .btn-conocer:hover {
+    background-color: #032917;
+    color: #cbd7cc;
+    transform: scale(1.05) translateY(-3px);/* Se agranda un poquitico de forma animada */
+    box-shadow: 0 6px 20px rgba(212, 154, 106, 0.5);
+   }
+
+   /* =========================================================================
+   4. SECCIÓN DE PRODUCTOS (GRID)
+   ========================================================================= */
+   #productos {
+    max-width: 1200px;
+    margin: 60px auto; /* Centra toda la sección y le da aire arriba y abajo */
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #FAF7F2;
+   }
+
+   #productos h2{
+    font-family: "Montserrat Alternates", sans-serif;
+    color: #4A3E3D;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    position: relative;
+   }
+
+   /* El contenedor que agrupa todas las tarjetas */
+   .contenedor-productos {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(370px, 1fr)); /* Columnas mágicas y responsivas */
+    gap: 30px; /* Separación exacta entre cada tarjeta */
+    padding: 10px;
+   }
+
+   /* =========================================================================
+   5. TARJETA DE PRODUCTO INDIVIDUAL
+   ========================================================================= */
+   .tarjeta-producto {
+    background-color: #FFFFFF;
+    border: 1px solid #E6D5B8; /* Borde sutil color tierra */
+    border-radius: 18px; /* Esquinas suaves */
+    padding: 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column; /* Organiza el contenido de la tarjeta en vertical */
+    justify-content: space-between; /* Empuja el botón siempre hacia abajo */
+    align-items: center;
+    box-shadow: 0 10px 10px rgba(74, 62, 61, 0.40);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+   }
+
+   /* Efecto cuando el usuario pasa el mouse por encima de la tarjeta */
+   .tarjeta-producto:hover {
+    transform: translateY(-8px); /* La tarjeta se eleva sutilmente */
+    box-shadow: 0 10px 10px rgba(74, 62, 61, 0.35) 
+   }
+
+   .tarjeta-producto img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover; /* Evita que la foto del producto se estire o se deforme */
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+   }
+
+   .tarjeta-producto:hover img {
+    transform: scale(1.05);
+   }
+
+   .tarjeta-producto h3 {
+    font-family: "Cinzel Decorative", serif;
+    font-size: 1.3rem;
+    color: #4A3E3D;
+    margin: 10px 0;
+   }
+
+   .tarjeta-producto .descripcion {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #8C7B72;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    flex-grow: 1;
+
+   }
+
+   .precio {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #DE6B48;
+    margin-bottom: 15px;
+   }
+
+   .btn-agregar {
+    background-color: #556B2F;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: backgroung-color 0.2s ease;
+   }
+
+   .btn-agregar:hover {
+    background-color: #D4A373;
+   }
+
+   .carrito-btn-flotante-movil {
+    display: none;
+}
+
+   /* =========================================================================
+   6. SECCIÓN CARRITO COMPRAS.
+   ========================================================================= */
+   .carrito-oculto {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 400px;
+    height: 100%;
+    background-color: rgba(250, 247, 242, 0.70);
+    backdrop-filter: blur(12px);
+    border-left: 2px solid rgba(27, 46, 36, 0.1);
+    box-shadow: -8px 0px 10px 1px rgba(92,85,85,0.88);
+    transition: right 0.3s cubic-bezier(0.25, 1, 0.5, 1); /* Efecto de deslizamiento suave */
+    z-index: 2000; /* Por encima de todo el catálogo */
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    box-sizing: border-box;
+   }
+   
+/* Esta clase la agregaremos con JS para mostrar el panel */
+   .carrito-oculto.activo {
+    right: 0; /* Regresa a la pantalla */
+   }
+
+/* Encabezado del Carrito (Titulo y botón cerrar) */
+.carrito-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #dbd0bc;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.carrito-header h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #4A3E3D;
+}
+
+.btn-cerrar {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #8C7B72;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.btn-cerrar:hover {
+    color: #DE6B48;
+}
+
+/* Lista de productos (El contenedor UL) */
+#lista-carrito {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* Esto hace que la lista ocupe todo el espacio central */
+    overflow-y: auto; /* Si el usuario añade 20 productos, activa scroll interno */
+}
+
+/* Cada item individual (Mi etiqueta LI) */
+#lista-carrito li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: 12px 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    border: 1px solid rgba(27, 46, 36, 0.05);
+}
+
+#lista-carrito li span {
+    font-size: 0.95rem;
+    color: #5C4D4C;
+    max-width: 80%;
+}
+
+/* Boton Eliminar */
+.btn-eliminar {
+    background: none;
+    border: none;
+    color: #C2B4A6;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-eliminar:hover {
+    color: #DE6B48;
+}
+
+/* Seccion de Pago y Totales (Footer del Carrito) */
+.total-carrito {
+    border-top: 2px solid #dbd0bc;
+    padding-top: 15px;
+    margin-bottom: 15px;
+}
+
+.total-carrito p {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #4A3E3D;
+    display: flex;
+    justify-content: space-between;
+}
+
+#btn-comprar-whatsapp {
+    display: block;
+    text-align: center;
+    background-color: #1b2e24;
+    color: #FAF7F2;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 50px;
+    font-family: "Montserrat Alternates", sans-serif;
+    font-weight: bold;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 10px rgba(30, 105, 11, 0.3);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#btn-comprar-whatsapp:hover {
+    background-color: #c9a054;
+    transform: translateY(-3px) scale(1.03);
+}
+
+/* ESTADO DESHABILITADO DEL BOTÓN DE WHATSAPP */
+
+#btn-comprar-whatsapp.btn-deshabilitado {
+    background-color: #C2B4A6 !important;
+    color: #8C7B72 !important;
+    pointer-events: none;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.btn-abrir {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    border: 2px solid #c9a054;
+    background-color: transparent;
+    color: #c9a054;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+    gap: 10px;
+}
+
+.btn-abrir i {
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.btn-abrir:hover {
+    background-color: #c9a054;
+    color: #FAF7F2;
+    box-shadow: 0 4px 15px rgba(201, 160, 84, 0.3);
+    transform: scale(1.08) translateY(-2px);
+}
+
+/* Alerta Girasol */
+.alerta-girasol {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background-color: #FAF7F2;
+    color: #4A3E3D;
+    padding: 15px 25px;
+    border-radius: 30px;
+    border-left: 5px solid #DE6B48;
+    box-shadow: 0 10px 30px rgba(74, 62, 61, 0.15);
+    font-weight: bold;
+    font-size: 0.95rem;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: entradaAlerta 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)forwards;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.alerta-girasol.desvanecer {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes entradaAlerta {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* DISEÑO DEL PIE DE PÁGINA (FOOTER CHILA) */
+footer {
+    background-image: 
+    linear-gradient(rgba(61, 49, 48, 0.50), rgba(41, 32, 31, 0.50)),
+    url('../imagenes/footer.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #FAF7F2;
+    padding: 60px 20px 30px 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.contenedor-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap; /* Permite que las columnas bajen si no caben en la pantalla */
+    justify-content: space-between; /* Separa las columnas equitativamente */
+    gap: 40px; /* Espacio de seguridad entre columnas */
+}
+
+/* Configuración general para cada una de las 3 columnas */
+.footer-info, .footer-redes, .footer-mapa {
+    background-color: rgba(250, 247, 242, 0.04);
+    border: 1px solid rgba(250, 247, 242, 0.08);
+    padding: 30px;
+    border-radius: 25px;
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex: 1; /* Hace que todas las columnas midan lo mismo */
+    min-width: 250px; /* Si la pantalla se achica a menos de 250px, la columna baja */
+    transition: all 0.4s ease;
+}
+
+.footer-info:hover, .footer-redes:hover, .footer-mapa:hover {
+    background-color: rgba(250, 247, 242, 0.07);
+    border-color: rgba(222, 107, 72, 0.3);
+    transform: translateY(-5px)
+}
+
+/* Titulos del footer*/
+footer h4 {
+    font-family: "Montserrat Alternates", sans-serif;
+    color: #DE6B48;
+    font-size: 1.3rem;
+    margin: 0 0 20px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(250, 247, 242, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.footer-info h4::before { content: "🌱"; animation: flotarEmoji 3s ease-in-out infinite alternate; }
+.footer-redes h4::before { content: "🌻"; animation: flotarEmoji 3s ease-in-out infinite alternate-reverse; }
+.footer-mapa h4::before { content: "⛰️"; animation: flotarEmoji 3s ease-in-out infinite alternate; }
+
+footer p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #C2B4A6;
+    margin: 10px 0;
+}
+
+.footer-redes ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-redes a {
+    color: #FAF7F2;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+    padding: 4px 0;
+}
+
+.footer-redes a:hover {
+    color: #DE6B48;
+    transform: translateX(5px);
+}
+
+/* MAPA */
+.mapa-placeholder {
+    background-color: rgba(74, 62, 61, 0.5);
+    border: 1px solid rgba(250, 247, 242, 0.1);
+    border-radius: 19px;
+    padding: 25px 15px;
+    margin-top: auto;
+    text-align: center;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mapa-placeholder p {
+    color: #C2B4A6;
+    font-style: italic;
+    font-size: 0.85rem;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* Derechos de Autor */
+.copy-text {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 25px;
+    border-top: 1px solid #5c4D4C;
+    font-size: 0.85rem;
+    color: #8C7B72;
+}
+
+@keyframes flotarEmoji {
+    from { transform: translateY(0);}
+    to { transform: translateY(-15px);}
+}
+
+/* OPTIMIZACION PARA CELULAR */
+@MEDIA (max-width:768px) {
+    /* Evitamos que cualquier elemento rompa el ancho del dispositivo */
+    html, body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    /* Flexibilizamos el Header para que sus elementos se acomoden */
+    header {
+        padding: 12px 15px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+        position: fixed;
+        z-index: 1000;
+    }
+
+    header .logo, header img {
+        height: 90px !important;
+        width: auto !important;
+    }
+
+    /* Ajustamos el menú de enlaces (Inicio, Tienda, Contacto) */
+    header nav ul {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+        padding: 0;
+        margin: 0;
+    }
+
+    header nav ul li a {
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+   
+    /* Ajuste del texto principal del Hero para que no se corte */
+    .contenido-hero h2 {
+        margin-top: 30px;
+        font-size: 1.15rem ;
+        line-height: 1.25;
+        letter-spacing: -0.5px;
+        margin-bottom: 12px;
+    }
+
+    .contenido-hero p {
+        font-size: 0.8rem;
+        padding: 0 1px;
+        line-height: 1.5;
+    }
+
+    /* SECCION DE BOTON DE CATALOGO */
+   
+
+    /* SECCION DE PRODUCTOS (MOVIL) */
+    #productos .contenedor-productos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .tarjeta-producto {
+        padding: 10px;
+        height: auto;
+    }
+
+    .tarjeta-producto img {
+        height: 155px;
+    }
+
+    .tarjeta-producto h3 {
+        font-size: 0.85rem;
+        margin-top: -5px;
+    }
+
+    .tarjeta-producto .descripcion {
+        display: none;
+    }
+
+
+    /* SECCION DEL BOTON DEL CARRITO DE COMPRAS */
+    header .btn-abrir {
+       display: none;
+    }
+
+    .carrito-btn-flotante-movil {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+        width: 60px;
+        height: 60px;
+        background-color: #E2725B;
+        color: #FFFFFF;
+        font-size: 1.5rem;
+        border-radius: 50%;
+        text-decoration: none;
+        box-shadow: 0 4px 15px rgba(226, 114, 91, 0.70);
+        transition: transform 0.1s ease;
+    }
+
+    .carrito-btn-flotante-movil:active {
+        transform: scale(0.9);
+    }
+
+    .badge-carrito {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background-color: #3E3127;
+        color: #FFFFFF;
+        font-size: 0.75rem;
+        font-weight: bold ;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .alerta-girasol {
+        bottom: 620px;
+        z-index: 900;
+    }
+
+}
+
+
+
